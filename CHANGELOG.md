@@ -4,7 +4,60 @@ All notable changes to LearnStack will be documented in this file.
 
 ---
 
-## [Unreleased]
+## [1.7.0] - 2026-11-07
+
+### Added
+- Rate limiting: per-IP throttling (HTTP 429 with `Retry-After`) of account form posts and of shared-collection and friend-invitation links, plus per-user and global caps on concurrent link metadata fetches.
+- Password sign-in now locks an account out after repeated failures.
+
+### Changed
+- The personal data download now includes everything you saved: resources and notes, content ideas, shared collections, friendships, invitations and plan.
+- Canonical, social-share and structured-data URLs, `robots.txt` and `sitemap.xml` use the configured site domain (`Site:BaseUrl`, default `https://learnstack.cloud`) instead of `learnstack.app`.
+
+---
+
+## [1.6.2] - 2026-11-07
+
+### Security
+- Restrict production Host headers to `learnstack.cloud` and retain localhost hosts for development.
+- Honor Azure App Service forwarded client IP and scheme headers before HTTPS and HSTS middleware.
+- Add report-only Content Security Policy and standard browser security headers.
+
+---
+
+## [1.6.1] - 2026-11-07
+
+### Fixed
+- **Unobtrusive analytics consent** - The consent banner now disappears after accepting or rejecting analytics, without leaving a floating preferences button over the app.
+- **Consent remains accessible** - Reopen analytics preferences from the account menu or privacy page to change or withdraw consent.
+
+---
+
+## [1.6.0] - 2026-11-07
+
+### Added
+- **Optional privacy-conscious analytics** - Microsoft Clarity loads in Production only after explicit opt-in consent. Advertising consent remains denied, page text is masked, and browser preferences expire after 180 days.
+- **Analytics preferences** - Accept or reject analytics on any page, and withdraw consent later to clear first-party Clarity cookies and reload the page to stop collection.
+- **Privacy disclosure** - A public `/privacy` page linked from the marketing footer explains application data, optional analytics, and user choices.
+
+### Changed
+- **Self-hosted analytics configuration** - Set `Clarity:ProjectId` to your own project or leave it empty to disable analytics. Enable Consent Mode and Strict masking in your Clarity dashboard before deployment.
+
+---
+
+## [1.5.0] - 2026-10-21
+
+### Added
+- Bookshelf view for learning resources:
+  - Realistic 3D library bookshelf presentation with wooden shelf boards, beveled fascia edges, cast shadows, and metallic bookends
+  - Organic book spines with varied heights, thicknesses, and rich leather/cloth color palettes mapped by content type
+  - Spine details: cylindrical lighting, embossed gold ridge bands, silk bookmark ribbons for in-progress and high-priority resources, completed star emblems, and paper label bands
+  - Interactive hover lift with floating dark tooltip displaying title, domain, content type, and status
+  - 3D hardcover "take-down" modal card with custom woodcut/engraving SVG artwork for each content type, serif typography, author/domain, and action bar
+  - Keyboard navigation: Left/Right arrows walk the shelf, and Escape returns the book to the shelf
+  - Front-facing Covers showcase display mode with 3D perspective and hover tilt
+  - Quick category filtering chips and arrangement by Content Type, Status, Priority, or Continuous shelf rows
+  - Available across Resource Library, Friend Resources, and Shared Collections
 
 ### Added
 - Released as open source under the GNU AGPL v3.0 (`AGPL-3.0-only`), with a Contributor License Agreement for contributions

@@ -1,6 +1,8 @@
 ﻿<div align="center">
 
-<img src="./LearnStack/wwwroot/img/logoRect.png" alt="LearnStack logo" width="400" />
+<img src="./docs/assets/readme-banner.svg" alt="LearnStack: Keep the signal. Build what's next. A stack of learning resources becomes ideas and shared knowledge." width="1200" />
+
+<h1>LearnStack</h1>
 
 Blazor Server application for organizing learning resources, turning them into content ideas, and sharing curated knowledge with other learners.
 
@@ -110,6 +112,8 @@ dotnet build LearnStack.sln
 ## Configuration
 
 The main application settings live in `LearnStack/appsettings.json` and `LearnStack/appsettings.Development.json`.
+Production defaults accept requests only for `learnstack.cloud`; when self-hosting, set `AllowedHosts`
+to your public hostname(s).
 
 ### Required settings
 
@@ -127,6 +131,16 @@ $env:ConnectionStrings__DefaultConnection="Server=tcp:your-server.database.windo
 - Supported UI cultures are `en`, `de`, `es`, `fr`, and `it`.
 - Request localization uses cookie selection first, then the `Accept-Language` header.
 - Open Graph metadata fetching uses a dedicated HTTP client and includes YouTube oEmbed support.
+
+### Optional analytics
+
+Microsoft Clarity project `z9ncpem9a9` is enabled only in Production, and its tag is loaded only after explicit browser consent. Set `Clarity__ProjectId` to your own project ID when self-hosting, or to an empty string to disable the integration. Development and staging do not load Clarity or show its consent UI.
+
+Enable **Consent Mode** and **Strict masking** in the Clarity dashboard before deploying. The integration grants only `analytics_Storage`; `ad_Storage` is always denied. Page text is masked at the document body, and no account identifiers are passed to Clarity. Review dashboard URL masking/exclusions for sensitive URLs and configure retention and access appropriately. Clarity remains a third-party service, not cookieless first-party analytics.
+
+The browser stores accepted/rejected preferences for 180 days. The consent banner disappears after a choice, without leaving a floating button. **Analytics preferences** is available on the privacy page and in the account menu to change the choice. Withdrawal clears first-party Clarity cookies and reloads the document to stop all collection, including cookieless tracking. The public `/privacy` page describes this processing and links to Microsoft's privacy and retention information. Operators must review that disclosure for their deployment and establish the required processor agreements before enabling collection.
+
+Run the consent regression tests with Node.js: `node --test LearnStack.Core.Tests\AnalyticsConsent.test.mjs`.
 
 ## Deployment
 
