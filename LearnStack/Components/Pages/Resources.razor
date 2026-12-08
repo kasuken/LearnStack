@@ -752,7 +752,7 @@
 
     private async Task DeleteResource(int id)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             L["DeleteResourceDialogTitle"],
             L["DeleteResourceDialogMessage"],
             yesText: L["Delete"],

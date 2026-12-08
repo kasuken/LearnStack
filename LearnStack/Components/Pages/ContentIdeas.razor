@@ -567,7 +567,7 @@
 
     private async Task DeleteIdea(int id)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             L["DeleteIdeaDialogTitle"],
             L["DeleteIdeaDialogMessage"],
             yesText: L["Delete"],

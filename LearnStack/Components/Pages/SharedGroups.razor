@@ -264,7 +264,7 @@
 
     private async Task DeleteGroup(int groupId)
     {
-        var result = await DialogService.ShowMessageBox(
+        var result = await DialogService.ShowMessageBoxAsync(
             L["DeleteCollectionDialogTitle"],
             L["DeleteCollectionDialogMessage"],
             yesText: L["Delete"],

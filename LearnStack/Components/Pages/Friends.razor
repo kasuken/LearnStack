@@ -183,7 +183,7 @@
 
     private async Task RemoveFriend(FriendViewModel friend)
     {
-        var confirmed = await DialogService.ShowMessageBox(
+        var confirmed = await DialogService.ShowMessageBoxAsync(
             L["RemoveFriend"].Value,
             L["RemoveFriendConfirm", friend.DisplayName].Value,
             yesText: L["RemoveFriend"].Value,
