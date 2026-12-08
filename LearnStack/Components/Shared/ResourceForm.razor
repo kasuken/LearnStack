@@ -265,7 +265,7 @@
 
     private async Task Submit()
     {
-        await form.Validate();
+        await form.ValidateAsync();
         
         if (!isValid)
             return;
@@ -299,7 +299,7 @@
             var duplicateExists = await ResourceService.UrlExistsAsync(UserId, model.Url);
             if (duplicateExists)
             {
-                var shouldAddDuplicate = await DialogService.ShowMessageBox(
+                var shouldAddDuplicate = await DialogService.ShowMessageBoxAsync(
                     L["DuplicateUrlDetected"].Value,
                     L["DuplicateUrlDetectedMessage"].Value,
                     yesText: L["AddAnyway"].Value,
